@@ -92,6 +92,11 @@ VERK = {
         tonsattare="Franz Schubert", titel="Pianotrio nr 1 i B-dur, D 898",
         satser=["Allegro moderato", "Andante un poco mosso",
                 "Scherzo. Allegro", "Rondo. Allegro vivace"]),
+    # Inte trion: Anna och Andreas i ensemblen vid Mariakonserten i Vadstena,
+    # med Vadstena Vocalis och Millan Baeckström under Beatrice Paping.
+    "arnesen-magnificat": dict(
+        tonsattare="Kim André Arnesen", titel="Magnificat", satser=[],
+        fotnot="Skrivet 2010 för Nidarosdomens jentekor"),
 }
 
 
@@ -178,6 +183,7 @@ SPAR = {
     "tranas-2026/06-paul-juon-reverie.mp3":                           ("juon-reverie", 0, "belagd"),
     "tranas-2026/07-cecile-chaminade-andante-ur-pianotrio-nr-1.mp3":  ("chaminade-op34", 2, "belagd"),
     "tranas-2026/08-john-williams-tema-ur-schindler-s-list.mp3":      ("schindler", 0, "belagd"),
+    "vadstena-2026/01-kim-andre-arnesen-magnificat.mp3":              ("arnesen-magnificat", 0, "belagd"),
     "vastra-ryd-2021/01-amanda-maier-rontgen-pianotrio-i-ess-dur.mp3": ("maier-ess", 0, "belagd"),
     "vastra-ryd-2021/02-clara-schumann-andante.mp3":                  ("clara-op17", 3, "belagd"),
     "vastra-ryd-2021/03-clara-schumann-scherzo.mp3":                  ("clara-op17", 2, "analys"),
@@ -198,6 +204,7 @@ SPAR = {
 # ---------------------------------------------------------------- konserter
 # slug: plats, datum, var inspelningen ligger i dag
 KONSERTER = {
+    "vadstena-2026": ("Vadstena klosterkyrka", "8 maj 2026", "arkiv"),
     "tranas-2026": ("Tran\u00e5s kyrka", "7 mars 2026", "lyssna"),
     "brannestad-2024": ("Br\u00e4nnestad musikatelj\u00e9, Huar\u00f6d", "10 november 2024", "lyssna"),
     "tranas-2024": ("Tran\u00e5s kyrka", "3 november 2024", "lyssna"),

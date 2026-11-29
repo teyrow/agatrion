@@ -141,6 +141,16 @@ VIDEO = [
 ]
 
 
+# Inte trions egna konserter: inspelningar där medlemmar medverkat i andra
+# sammanhang. Egen sektion sist på arkivsidan, når aldrig lyssnasidan. Ljudet
+# klipps separat (telefoninspelningar m.m.) och läggs färdigt i media/ljud/.
+OVRIGT = [
+    ("vadstena-2026", "Vadstena klosterkyrka", "8 maj 2026",
+     "Mariakonsert: Kim André Arnesens Magnificat med Vadstena Vocalis, Millan Baeckström (sopran) och instrumentalister under ledning av Beatrice Paping. Anna och Andreas i ensemblen.",
+     [("01-kim-andre-arnesen-magnificat.mp3", "Magnificat", "Kim André Arnesen")]),
+]
+
+
 def slug(text):
     t = text.lower().replace("ä", "a").replace("å", "a").replace("ö", "o").replace("é", "e")
     t = unicodedata.normalize("NFKD", t).encode("ascii", "ignore").decode()
@@ -313,7 +323,7 @@ HUVUD = '''<!DOCTYPE html>
       till. Ljudet kommer från Apple Music-arkivet, Audacity-projekten och de färdigklippta
       spåren; kvaliteten varierar därefter.</p>
       <form class="arkivsok" role="search" onsubmit="return false">
-        <label for="arkivsok">Sök bland alla 94 spår</label>
+        <label for="arkivsok">Sök bland alla {ANTAL} spår</label>
         <div class="arkivsok-rad">
           <input type="search" id="arkivsok" autocomplete="off" spellcheck="false"
                  placeholder="tonsättare, verk, kyrka eller årtal">
@@ -412,12 +422,34 @@ def skriv_sida():
                          '          </li>\n' % (etikett, BAS, s, fil))
         delar.append("        </ol>\n      </article>\n")
     delar.append("    </div>\n  </section>\n\n")
+
+    delar.append('  <section class="section">\n    <div class="wrap">\n      <h2>Övrigt</h2>\n')
+    delar.append('      <p class="section-lead prose">Sammanhang där trions medlemmar '
+                 'medverkat utanför trion.</p>\n')
+    for s, plats, datum, ingress, spar in OVRIGT:
+        delar.append('      <article class="recording" id="%s">\n' % s)
+        delar.append('        <h3>%s <span class="years">%s</span></h3>\n'
+                     % (html.escape(plats), html.escape(datum)))
+        if ingress:
+            delar.append('        <p class="recording-meta">%s</p>\n' % html.escape(ingress))
+        delar.append('        <ol class="tracks">\n')
+        for fil, titel, tons in spar:
+            etikett = html.escape(titel)
+            if tons:
+                etikett += ' <span class="composer">%s</span>' % html.escape(tons)
+            delar.append('          <li>\n            <p class="track-title">%s</p>\n'
+                         '            <audio controls preload="none" src="%s/ljud/%s/%s"></audio>\n'
+                         '          </li>\n' % (etikett, BAS, s, fil))
+        delar.append("        </ol>\n      </article>\n")
+    delar.append("    </div>\n  </section>\n\n")
     delar.append(FOT)
 
+    antal = sum(len(p[4]) for p in poster) + sum(len(o[4]) for o in OVRIGT)
+    delar[0] = delar[0].replace("{ANTAL}", str(antal))
     with open(os.path.join(SAJT, "arkiv.html"), "w") as fh:
         fh.write("".join(delar))
-    print("arkiv.html skriven — %d konserter, %d spår"
-          % (len(poster), sum(len(p[4]) for p in poster)))
+    print("arkiv.html skriven — %d konserter + %d övrigt, %d spår"
+          % (len(poster), len(OVRIGT), antal))
 
 
 def satt_titlar():
